@@ -25,18 +25,22 @@ Dividimos as camadas por por ordem de execução em:
 Todas as camadas são de uso opcional e quando não codificada, uma classe padrão da arquitetura assumirá seu papel. Por exemplo: Se não tiver uma camada de repositório para a entidade "Cliente" e necessitar salvar Cliente no banco de dados, uma classe do tipo DnRepositorio<Cliente> assumirá o papel de repositório de Cliente. Esta observação é válida para todas as camadas.
 
 Abaixo segue a lista de todos os pacotes oficiais da arquitetura. Eles podem ser instalados de acordo com a necessidade do projeto.
-https://www.nuget.org/packages/dn32.infra/
-https://www.nuget.org/packages/dn32.infra.nucleo/
-https://www.nuget.org/packages/dn32.infra.Doc/
-https://www.nuget.org/packages/dn32.infra.EntityFramework/
-https://www.nuget.org/packages/dn32.infra.EntityFramework.MemoryDatabase/
-https://www.nuget.org/packages/dn32.infra.EntityFramework.Oracle/
-https://www.nuget.org/packages/dn32.infra.EntityFramework.PostgreSQL/
-https://www.nuget.org/packages/dn32.infra.EntityFramework.SqLite/
-https://www.nuget.org/packages/dn32.infra.EntityFramework.SqlServer/
-https://www.nuget.org/packages/dn32.infra.RavenDB/
-https://www.nuget.org/packages/dn32.infra.Redis/
-https://www.nuget.org/packages/dn32.infra.Teste/
+
+* https://www.nuget.org/packages/dn32.infra/
+
+* https://www.nuget.org/packages/dn32.infra.nucleo/
+
+* https://www.nuget.org/packages/dn32.infra.Doc/
+
+* https://www.nuget.org/packages/dn32.infra.EntityFramework/
+* https://www.nuget.org/packages/dn32.infra.EntityFramework.MemoryDatabase/
+* https://www.nuget.org/packages/dn32.infra.EntityFramework.Oracle/
+* https://www.nuget.org/packages/dn32.infra.EntityFramework.PostgreSQL/
+* https://www.nuget.org/packages/dn32.infra.EntityFramework.SqLite/
+* https://www.nuget.org/packages/dn32.infra.EntityFramework.SqlServer/
+* https://www.nuget.org/packages/dn32.infra.RavenDB/
+* https://www.nuget.org/packages/dn32.infra.Redis/
+* https://www.nuget.org/packages/dn32.infra.Teste/
 
 
 Iniciaremos criando uma simples API com a dn infra como base.
