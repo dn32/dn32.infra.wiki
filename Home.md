@@ -1,131 +1,135 @@
 Welcome to the dn32.infra wiki!
-# Fluent Architecture
+# dn32 infra
 
 
-#### [Veja os exemplos clicando aqui](https://github.com/dn32/Fluent.Infrastructure.Doc/tree/master/Samples)
+<!-- #### [Veja os exemplos clicando aqui](https://github.com/dn32/Fluent.Infrastructure.Doc/tree/master/Samples) -->
 
 Ferramentas necessárias:
-- Visual Studio 2017/2019 ou Visual Studio Code
+- Visual Studio 2019 ou Visual Studio Code
 
 ---
 
 Os seguintes frameworks são compatíveis:
- - **Net Core 2.2**
- - **Net Core 3.0 _(recomendado)_**
+ - **Net Core 3.1+**
 
 ---
 
-Exemplificamos por meio um projeto, uma api simples. 
-O código fonte desse exemplo está dispoível aqui: [SimpleHelloWorld](https://github.com/dn32/Fluent.Infrastructure.Doc/tree/master/Samples/01-SimpleHelloWorld)
+dn32 infra é uma arquitetura que pretende facilitar a forma como aplicações net core são desenvolvidas, aplicando conceitos de encapsulamento de contexto, divisão de camas de aplicação e facilitando o uso de recursos compartilhados entre as camadas.
 
-Fazendo uso de uma única entidade e tendo acesso a vários end-points.
+Dividimos as camadas por por ordem de execução em:
+* Controlador
+* Serviço
+* Validação
+* Repositório
+
+Todas as camadas são de uso opcional e quando não codificada, uma classe padrão da arquitetura assumirá seu papel. Por exemplo: Se não tiver uma camada de repositório para a entidade "Cliente" e necessitar salvar Cliente no banco de dados, uma classe do tipo DnRepositorio<Cliente> assumirá o papel de repositório de Cliente. Esta observação é válida para todas as camadas.
+
+Abaixo segue a lista de todos os pacotes oficiais da arquitetura. Eles podem ser instalados de acordo com a necessidade do projeto.
+https://www.nuget.org/packages/dn32.infra/
+https://www.nuget.org/packages/dn32.infra.nucleo/
+https://www.nuget.org/packages/dn32.infra.Doc/
+https://www.nuget.org/packages/dn32.infra.EntityFramework/
+https://www.nuget.org/packages/dn32.infra.EntityFramework.MemoryDatabase/
+https://www.nuget.org/packages/dn32.infra.EntityFramework.Oracle/
+https://www.nuget.org/packages/dn32.infra.EntityFramework.PostgreSQL/
+https://www.nuget.org/packages/dn32.infra.EntityFramework.SqLite/
+https://www.nuget.org/packages/dn32.infra.EntityFramework.SqlServer/
+https://www.nuget.org/packages/dn32.infra.RavenDB/
+https://www.nuget.org/packages/dn32.infra.Redis/
+https://www.nuget.org/packages/dn32.infra.Teste/
+
+
+Iniciaremos criando uma simples API com a dn infra como base.
+
+O código fonte desse exemplo está dispoível aqui: [api simples](https://github.com/dn32/dn32.infra.exemplos/tree/master/01-api-simples)
 
 Seguem os passos para o desenvolvimento desse projeto:
 
 #### 1. Criação de um novo projeto do tipo Asp.Net Core - API
 #### 2. Instalação dos pacotes da arquitetura
-````Nuget
-Install-Package Fluent.Architecture.Core
-Install-Package Fluent.Architecture.Core.Doc
-Install-Package Fluent.Architecture.EntityFramework
-Install-Package Fluent.Architecture.EntityFramework.SqLite
+````XML
+  <ItemGroup>
+    <PackageReference Include="dn32.infra.Doc" Version="0.0.0.27" />
+    <PackageReference Include="dn32.infra.EntityFramework.SqLite" Version="0.0.0.27" />
+  </ItemGroup>
 ````
-| Pacote| Recurso|
-| ------------- |-------------|
-|**Core** | O núcleo da arquitetura|
-|**Core.Doc** | O pacote de documentação da API|
-|**EntityFramework** | O pacote de dependências do Entity Framework|
-|**EntityFramework.SqLite** | O pacote de dependências do Entity Framework para SqLite|
+| Pacote                     | Recurso                                                  |
+| -------------------------- | -------------------------------------------------------- |
+| **Core.Doc**               | O pacote de documentação da API                          |
+| **EntityFramework.SqLite** | O pacote de dependências do Entity Framework para SqLite |
 
 ___
 
 #### 3. Inicialização da arquitetura
 ````CSharp
-using Fluent.Architecture;
-using Fluent.Architecture.EntityFramework;
-using Fluent.Architecture.EntityFramework.SqLite;
-using Newtonsoft.Json;
-using Newtonsoft.Json.Serialization;
-
-public class Startup
+public static class InicializarArquitetura
 {
-    public void ConfigureServices(IServiceCollection services)
+    public static void DnConfigureServices(this IServiceCollection services)
     {
-        var jsonSerializerSettings = new JsonSerializerSettings { ContractResolver = new CamelCasePropertyNamesContractResolver() };
+        var builder = services
+            .AdicionarDnDoc() // Adiciona o documentador de API
+            .AddControllersWithViews();
 
-        /* 1. Startup Architecture */
-        services
-            .AddMvc()
-            .AddNewtonsoftJson(options => options.SerializerSettings.ContractResolver = new CamelCasePropertyNamesContractResolver())
-            .AddFluentArchitecture(jsonSerializerSettings)
-            .UseEntityFramework()
-            .AddConnectionString("Data Source=SimpleHelloWorld.db;", createDatabaseIfNotExists: true, typeof(EfContextSqLite))
-            .Build()
-            .AddFluentDoc();
+        builder
+            .AdicionarDnArquitetura()
+            .AdicionarEntityFramework()
+            .AdicionarStringDeConexao<EfContextSqLite>("Data Source=bd.sqlite") // Adiciona um a string de conexão para um tipo de banco de dados.
+            .Compilar();
     }
 
-    public void Configure(IApplicationBuilder app)
+    public static void DnConfigure(this IApplicationBuilder app)
     {
-        app.UseRouting();
-        app.UseEndpoints(endpoints => endpoints.MapControllers());
-
-        /* 2. Use Architecture documentation */
-        app.UseFluentDoc();
+        app.UsarDnDoc(); // Inicializa o documentador de API. ele será executado em http://localhost:5000/dndoc
     }
 }
 ````
 
-| Método| Recurso|
-| ------------- |-------------|
-| **AddFluentArchitecture**|Indica o início da arquitetura|
-| **UseEntityFramework**       |  Indica o uso de Entity Framework pela arquitetura|
-| **AddConnectionString** | Adiciona uma conexão de banco de dados à arquitetura. Vaja as opções de conexão em [Conexões de banco de dados](conexoes)|
-|**Build** | Valida a arquitetura e inicializa os tipos dinâmicos|
-|**AddFluentDoc** | Indica o início da documentação para API|
-|**UseFluentDoc** | Inicializa a documentação de API|
+| Método                        | Recurso                                                                                                                   |
+| ----------------------------- | ------------------------------------------------------------------------------------------------------------------------- |
+| **AdicionarDnDoc**            | Indica o início da documentação para API                                                                                  |
+| **AdicionarDnArquitetura**    | Indica o início da arquitetura                                                                                            |
+| **AdicionarEntityFramework**  | Indica o uso de Entity Framework pela arquitetura                                                                         |
+| **AdicionarStringDeConexao**  | Adiciona uma conexão de banco de dados à arquitetura. Veja as opções de conexão em [Conexões de banco de dados](conexoes) |
+| **Compilar**                  | Valida a arquitetura e inicializa os tipos dinâmicos                                                                      |
+| **UsarDnDoc**                 | Inicializa a documentação de API. Veja mais em [Documentação da API](dndoc)]                                                                              |
 
 ___
 
 #### 4. Criação de uma entidade
 ````CSharp
-using Fluent.Architecture.Core.Models;
-using System.ComponentModel.DataAnnotations;
-
-public class User : FluentEntity
-{
+[Table ("clientes")]
+public class Cliente : DnEntidade {
     [Key]
-    public long Code { get; set; }
+    public int Id { get; set; }
 
-    public string Email { get; set; }
-
-    public string Name { get; set; }
+    public string Nome { get; set; }
 }
 ````
 
-**FluentEntity** Indica que essa é uma entidade real para a arquitetura.
+**DnEntidade** Indica que essa é uma entidade real para a arquitetura.
 Entidades reais são automaticamente mapeadas para o banco de dados e API. Veja mais sobre entidades em [Entidade](entidade).
 
-Ao executar essa aplicação, um end-point é disponibilizado no endereço: http://localhost:5000/FluentDoc
+Ao executar essa aplicação, um end-point é disponibilizado no endereço: http://localhost:5000/dndoc
 
-Ao acessar o end-point, percebe-se que um serviço do tipo User se torna disponível, 
+Ao acessar o end-point, percebe-se que um serviço do tipo Cliente se torna disponível, 
 de forma a permitir acesso a vários endpoints dessa entidade.
 
 Segue alguns exemplos de end-points disponíveis:
 
-http://localhost:5000/api/User/ExampleData
+http://localhost:5000/api/Cliente/Exemplo
 
 ```Json
 {
-    "code":672948546,
-    "email":"JOYJK8IjlB2R31EMLuIbhp1YdRAVnknitpr8uhISttDWtBSzzmDJIFucVAo17w5B",
-    "name":"WUhNJEamlzqwmeoc8KeAgeZn4Pmu1PT5xB8ZcEpuLagSX6y0VM1xS5e132R3bptW"
+    "id": 1162177874,
+    "nome": "nOgjpqByABSapoUP6yw2tRWHTTg74QQcBfqswbmoiJrSqMhCAbgCs8wV1YQWJC2s"
 }
 ```
-http://localhost:5000/api/User/Count
+
+http://localhost:5000/api/Cliente/QuantidadeTotal
 
 ```Json
 {
-    "data": 0
+    "dados": 0
 }
 ```
 
@@ -133,23 +137,23 @@ http://localhost:5000/api/User/List
 
 ```Json
 {
-    "pagination": {
-        "totalQuantityOfItems": 0,
-        "startAtZero": true,
-        "skip": 0,
-        "itemsPerPage": 20,
-        "currentPage": 0,
-        "numberOfPages": 0
-    },
-    "data": []
+    "paginacao": {
+    "quantidadeTotalDeItens": 0,
+    "iniciaComZero": true,
+    "salto": 0,
+    "itensPorPagina": 20,
+    "paginaAtual": 0,
+    "numeroDePaginas": 0,
+    "duracaoDaConsultaNoBDEmMs": 0
+},
+    "dados": []
 }
 ```
-
 
 Ao acessar pela primeira ver um end-point que necessida de acesso ao banco de dados, um banco de dados é criado de acordo com a string de conexão fornecida
 ### Está tudo pronto para iniciar o trabalho.
 ---
-Não é obrigatória a criação de mais nenhum arquivo para o funcionamento básico da entidade *User*, 
+Não é obrigatória a criação de mais nenhum arquivo para o funcionamento básico da entidade *Cliente*, 
 mas se for necessário tratar uma regra de validação, regra de negócio, ou algo mais específico, 
 faz-se necessário criar itens customizador. Veremos como criar cada um deles mais adiante.
 
