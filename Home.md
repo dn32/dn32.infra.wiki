@@ -2,12 +2,14 @@ Welcome to the dn32.infra wiki!
 # dn32 infra
 
 
-<!-- #### [Veja os exemplos clicando aqui](https://github.com/dn32/Fluent.Infrastructure.Doc/tree/master/Samples) -->
+#### [Veja os exemplos clicando aqui](https://github.com/dn32/dn32.infra.exemplos)
+
 
 Ferramentas necessárias:
 - Visual Studio 2019 ou Visual Studio Code
 
 ---
+
 
 Os seguintes frameworks são compatíveis:
  - **Net Core 3.1+**
@@ -53,17 +55,23 @@ Seguem os passos para o desenvolvimento desse projeto:
 #### 2. Instalação dos pacotes da arquitetura
 ````XML
   <ItemGroup>
-    <PackageReference Include="dn32.infra.Doc" Version="0.0.0.27" />
-    <PackageReference Include="dn32.infra.EntityFramework.SqLite" Version="0.0.0.27" />
+    <PackageReference Include="dn32.infra.Doc" Version="xxxxxxx" />
+    <PackageReference Include="dn32.infra.EntityFramework.SqLite" Version="xxxxxxx" />
   </ItemGroup>
 ````
+> Altere **xxxxxxx** para o número da versão mais recente encontrada nos endereços do nuget mencionados mais acima.
+
 | Pacote                     | Recurso                                                  |
 | -------------------------- | -------------------------------------------------------- |
 | **Core.Doc**               | O pacote de documentação da API                          |
 | **EntityFramework.SqLite** | O pacote de dependências do Entity Framework para SqLite |
 
 ___
+O único namespace que a arquitetura possui é **dn32.infra**, portanto, sempre deve-se referencia-lo como exemplo abaixo:
 
+````CSharp
+using dn32.infra;
+````
 #### 3. Inicialização da arquitetura
 ````CSharp
 public static class InicializarArquitetura
@@ -155,7 +163,7 @@ http://localhost:5000/api/User/List
 ```
 
 Ao acessar pela primeira ver um end-point que necessida de acesso ao banco de dados, um banco de dados é criado de acordo com a string de conexão fornecida
-### Está tudo pronto para iniciar o trabalho.
+### Está tudo pronto para iniciarmos o trabalho.
 ---
 Não é obrigatória a criação de mais nenhum arquivo para o funcionamento básico da entidade *Cliente*, 
 mas se for necessário tratar uma regra de validação, regra de negócio, ou algo mais específico, 
