@@ -153,4 +153,22 @@ public class MeuTipoDeControllerBase : DnControllerBase
 }
 ````
 
+Caso deseje que uma entidade não tenha um controller, faça uso do atributo **[DnControllerApi(gerarAutomaticamente: false)]** acima da classe da entidade, conforme exemplo abaixo:
+
+````Csharp
+using dn32.infra;
+using System.ComponentModel.DataAnnotations;
+
+[DnControllerApi(gerarAutomaticamente: false)]
+public class EntidadeSemAPI : DnEntidade
+{
+    [Key]
+    public int Id { get; set; }
+
+    public string Email { get; set; }
+
+    public string Name { get; set; }
+}
+````
+
 Pra prosseguir, veja o item [Serviços](Servico)
