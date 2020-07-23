@@ -24,8 +24,6 @@ public class ClienteController : DnController<Cliente>
 
 O método `DnPaginacao.Criar` aceita os seguintes parâmetros:
 
-        public static DnPaginacao Criar(int paginaAtual, bool iniciaComZero, int itensPorPagina, bool liberarMaisDe100Itens = false);
-
 | Parâmetro                     | Descrição                                                  | Valor padrão |
 | -------------------------- | -------------------------------------------------------- | ---------------|
 | **paginaAtual**               | O número da página atual da consulta | N/A |
