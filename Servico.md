@@ -17,7 +17,7 @@ public class ClienteController : DnController<Cliente>
 }
 
 public class Cliente : DnEntidade
-{
+{    
     [Key]
     public int Id { get; set; }
 
