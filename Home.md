@@ -1,8 +1,9 @@
 Welcome to the dn32.infra wiki!
 # dn32 infra
 
+[Código de exemplo desta página](https://github.com/dn32/dn32.infra.exemplos/tree/master/010-APISimples)
 
-#### [Veja os exemplos clicando aqui](https://github.com/dn32/dn32.infra.exemplos)
+#### [Veja todos os exemplos clicando aqui](https://github.com/dn32/dn32.infra.exemplos)
 
 
 Ferramentas necessárias:

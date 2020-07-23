@@ -1,3 +1,5 @@
+[Código de exemplo desta página](https://github.com/dn32/dn32.infra.exemplos/tree/master/030-Servico)
+
 O serviço é o processador das regras de negócio do sistema.
 
 Cada controller, tem um serviço padrão vinculado por meio da herança de `DnController<T>` ou `DnControllerDeServico<TS>`. No primeiro caso, o serviço padrão é um `DnServico<T>`. No segundo caso, o serviço é o `TS` que deve ser um serviço customizado.

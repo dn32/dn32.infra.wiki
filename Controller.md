@@ -1,3 +1,5 @@
+[Código de exemplo desta página](https://github.com/dn32/dn32.infra.exemplos/tree/master/020-Controller)
+
 No padrão MVC, o controller é o ponto de entrada e saída de dados da aplicação para a API ou para o Browser.
 Todo o fluxo de requisições obrigatoriamente dá início no controller.
 

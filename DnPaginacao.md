@@ -1,3 +1,5 @@
+[Código de exemplo desta página](https://github.com/dn32/dn32.infra.exemplos/tree/master/040-Paginacao)
+
 Todas as consultas que retornam listas do banco de dados são paginadas, portanto é importante compreender o objeto DnPaginacao.
  Veja no exemplo abaixo como é simples efetuar uma consulta paginada:
 

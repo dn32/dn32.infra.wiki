@@ -1,4 +1,6 @@
 
+[Código de exemplo desta página](https://github.com/dn32/dn32.infra.exemplos/tree/master/050-Especificacao)
+
 #### Especificação ou Specification é um padrão de projeto que separa o código de especificação de consulta do repositório, de forma a organizar melhor as regras de negócio da aplicação
 
 A arquitetura possui um modelo customizado de especificação que fornece duas implementações básicas.
