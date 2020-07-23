@@ -5,7 +5,7 @@ Para que a arquitetura consiga tratar os dados de forma homogênea, faz-se neces
 
 Vaja a hierarquia:
 
-`User < DnEntidade < EntidadeBase`
+`Cliente < DnEntidade < EntidadeBase`
 
 A implementação fica como a seguir:
 ````Csharp
@@ -127,7 +127,7 @@ public class Cliente : DnEntidade
 
 ---
 
-O atributo **[FluentRandomKeyValueOnAddAttribute](DnCriarValorRandomicoAoAdicionarEntidade)** indica que a arquitetura deve gerar de forma automática, um valor randômico para ser usado como chave da entidade. Veja o exemplo:
+O atributo **[DnCriarValorRandomicoAoAdicionarEntidade](DnCriarValorRandomicoAoAdicionarEntidade)** indica que a arquitetura deve gerar de forma automática, um valor randômico para ser usado como chave da entidade. Veja o exemplo:
 ````CSharp
 public class Cliente : DnEntidade
 {

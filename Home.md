@@ -19,7 +19,7 @@ Os seguintes frameworks são compatíveis:
 dn32 infra é uma arquitetura que pretende facilitar a forma como aplicações net core são desenvolvidas, aplicando conceitos de encapsulamento de contexto, divisão de camas de aplicação e facilitando o uso de recursos compartilhados entre as camadas.
 
 Dividimos as camadas por por ordem de execução em:
-* Controlador
+* Controller
 * Serviço
 * Validação
 * Repositório
@@ -76,9 +76,9 @@ using dn32.infra;
 ````CSharp
 public static class InicializarArquitetura
 {
-    public static void DnConfigureServices(this IServiceCollection services)
+    public static void DnConfigureServicos(this IServicoCollection Servicos)
     {
-        var builder = services
+        var builder = Servicos
             .AdicionarDnDoc() // Adiciona o documentador de API
             .AddControllersWithViews();
 
@@ -145,7 +145,7 @@ http://localhost:5000/api/Cliente/QuantidadeTotal
 }
 ```
 
-http://localhost:5000/api/User/List
+http://localhost:5000/api/Cliente/List
 
 ```Json
 {

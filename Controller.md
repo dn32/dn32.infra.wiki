@@ -44,7 +44,7 @@ public class Cliente : DnEntidade
 }
 ````
 
-Note que para invocar os métodos do serviço referente ao controlador, deve-se fazer uso da propriedade **Servico** `Servico.AdicionarAsync(cliente)`.  É possível invocar vários métodos nativos de [DnServico](DnServico) que é o tipo de serviço padrão de `DnController<T>`.
+Note que para invocar os métodos do serviço referente ao controller, deve-se fazer uso da propriedade **Servico** `Servico.AdicionarAsync(cliente)`.  É possível invocar vários métodos nativos de [DnServico](DnServico) que é o tipo de serviço padrão de `DnController<T>`.
 
 Há um controller superior a DnController que pode ser utilizado para facilitar a criação de APIs. O controller **DnApiController** pode ser substituído pelo *DnController*, dessa forma, vários endpoints serão liberados por padrão, sem a necessidade de criar as Actions. Veja mais em [DnApiController](DnApiController)
 
@@ -64,19 +64,19 @@ public class ClienteController : DnApiController<Cliente>
 }
 ````
 
-#### Controladores que **não** possuem relacionamento direto com entidade devem herdar diretamente de `FluentSericeController` e indicar um serviço para que o controlle chame para tratar as regras de negócio.
+#### Controllers que **não** possuem relacionamento direto com entidade devem herdar diretamente de `DnControllerDeServico` e indicar um serviço para que o controlle chame para tratar as regras de negócio.
 
 Vaja a hierarquia:
 
-`RelatorioController < FluentSericeController<RelatorioService> < BaseController`
+`RelatorioController < DnControllerDeServico<RelatorioServico> < BaseController`
 
-`RelatorioController < DnControllerDeServico<ServicoDeRelatorio> < DnControllerBase < Controller`
+`RelatorioController < DnControllerDeServico<RelatorioServico> < DnControllerBase < Controller`
 
 A implementação fica da seguinte forma:
 ````Csharp
 using dn32.infra;
 
-public class RelatorioController : DnControllerDeServico<ServicoDeRelatorio>
+public class RelatorioController : DnControllerDeServico<RelatorioServico>
 {
     public int ObterQuantidade()
     {
@@ -86,7 +86,7 @@ public class RelatorioController : DnControllerDeServico<ServicoDeRelatorio>
 ````
 
 ````Csharp
-public class ServicoDeRelatorio : DnServicoTransacionalBase
+public class RelatorioServico : DnServicoTransacional
 {
     public int ObterQuantidade()
     {
@@ -95,19 +95,19 @@ public class ServicoDeRelatorio : DnServicoTransacionalBase
 }
 ````
 
-Nos exemplos acima, apesar de ter um serviço, o controller não terá um Repositório para persistir seus dados, visto que não há uma entidade relacionada ao contexto, todavia, será possível efetuar operações com outros serviços à partir do serviço ServicoDeRelatorio. Veja mais sobre serviços em [Serviço](Servico)
+Nos exemplos acima, apesar de ter um serviço, o controller não terá um Repositório para persistir seus dados, visto que não há uma entidade relacionada ao contexto, todavia, será possível efetuar operações com outros serviços à partir do serviço RelatorioServico. Veja mais sobre serviços em [Serviço](Servico)
 
 ## Importante 1
 Não é permitida a criação de mais que um controller para um mesmo tipo de entidade. Por exemplo, não se pode criar algo como exemplo abaixo:
 
 ````Csharp
-public class ClienteController : DnApiController<Cliente>{}
+public class Cliente1Controller : DnApiController<Cliente>{}
 public class Cliente2Controller : DnApiController<Cliente>{}
 ````
 Cada entidade deve ter somente um controller.
 
 ## Importante 2
-Há uma blindagem no contexto de um controller que faz com que ele não consiga ter acesso a serviços que não são pertinentes ao ser contexto próprio. Por exemplo: Um controller de *Cliente* não consegue ter acesso a um serviço de *Usuário*, mas somente ao seu próprio serviço (Serviço de cliente). Para ter acesso ao serviço de usuários, o controller de cliente deve acessar seu próprio serviço que por sua vez fará o acesso por meio de injeção de dependêncio ao serviço de usuário.
+Há uma blindagem no contexto de um controller que faz com que ele não consiga ter acesso a serviços que não são pertinentes ao seu contexto próprio. Por exemplo: Um controller de *Cliente* não consegue ter acesso a um serviço de *Usuário*, mas somente ao seu próprio serviço (Serviço de cliente). Para ter acesso ao serviço de usuários, o controller de cliente deve acessar seu próprio serviço que por sua vez fará o acesso por meio de injeção de dependêncio ao serviço de usuário.
 Essa é uma garantia do emprego de boas práticas.
 
 ### Criação automática do controller
@@ -118,7 +118,7 @@ Sempre que uma [entidade](Entidade) é criada, a arquitetura pressupõe que uma 
 using dn32.infra;
 using System.ComponentModel.DataAnnotations;
 
-public class Usuario : DnEntidade
+public class Cliente : DnEntidade
 {
     [Key]
     public int Id { get; set; }
@@ -128,14 +128,14 @@ public class Usuario : DnEntidade
     public string Name { get; set; }
 }
 ````
-Supondo que a classe acima não possua um controller associado a ela (controller que herde de *DnController\<Usuario\>* ou superior), um controller será criado automaticamente para esta entidade.
+Supondo que a classe acima não possua um controller associado a ela (controller que herde de *DnController\<Cliente\>* ou superior), um controller será criado automaticamente para esta entidade.
 
-Por padrão, o controller criado será um **DnApiController\<Usuario\>**, mas é possível definir um tipo preferido por meio do método **DefinirTipoGenericoDeController** na inicialização da arquitetura. Veja o exemplo:
+Por padrão, o controller criado será um **DnApiController\<Cliente\>**, mas é possível definir um tipo preferido por meio do método **DefinirTipoGenericoDeController** na inicialização da arquitetura. Veja o exemplo:
 
 ````Csharp
-public static void DnConfigureServices(this IServiceCollection services)
+public static void DnConfigureServicos(this IServicoCollection Servicos)
 {
-    var builder = services
+    var builder = Servicos
         .AdicionarDnDoc()
         .AddControllersWithViews();
 
